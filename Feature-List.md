@@ -1,7 +1,6 @@
 ## 1. Hosting on Heroku
 
-- A live link
-- Never sleeps
+- Hosted on a live link that never sleeps
 
 ## 2. New account creation, login, and guest/demo login
 
