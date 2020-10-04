@@ -1,3 +1,6 @@
 ### [Home](./)
 ### [Database Schema](./Database-Schema)
 ### [Feature List](./Feature-List)
+1. [Users Feature](./Users-Feature)
+2. [Chirps Feature](./Chirps-Feature)
+3. [Likes Feature](./Likes-Feature)
