@@ -11,7 +11,7 @@
 ## 3. Chirps
 
 - Logged in users can create chirps
-- Users can view a list chirps
+- Users can view a list chirps on the homepage
 - Logged in users can edit existing chirps
 
 ## 4. Likes
@@ -21,7 +21,6 @@
 
 ## 5. Dashboard and Profile
 
-- Users have a private dashboard of other user's chirps
 - Users have a public profile of their own chirps
 
 ## 6. Production README
