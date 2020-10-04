@@ -1,6 +1,0 @@
-- **[Home](./)**
-- **[Database Schema](./Database-Schema)**
-- **[Feature List](./Feature-List)**
-- **[Users Feature](./Users-Feature)**
-- **[Chirps Feature](./Chirps-Feature)**
-- **[Likes Feature](./Likes-Feature)**
