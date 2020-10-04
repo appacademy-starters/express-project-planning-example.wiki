@@ -1,3 +1,3 @@
-# [Home](./)
-## [Database Schema](./Database-Schema)
-## [Feature List](./Feature-List)
+### [Home](./)
+### [Database Schema](./Database-Schema)
+### [Feature List](./Feature-List)
