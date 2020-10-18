@@ -10,6 +10,8 @@ Resources:
 - [Chirps](#chirps)
 - [Likes](#likes)
 
+---
+
 ## Users
 
 Endpoints for the `Users` resource:
@@ -82,6 +84,8 @@ cookie if successful, and returns an error otherwise.
 
 Returns a [user object](#user-object) if successful, and returns an error
 otherwise.
+
+---
 
 ## Chirps
 
@@ -190,6 +194,8 @@ cookie**
 Returns a [success message](#success-message) if successful, and returns an
 error otherwise.
 
+---
+
 ## Likes
 
 Endpoints for the `Likes` resource:
@@ -230,8 +236,10 @@ has liked and did not create, **requires authentication with a cookie**
 
 #### Returns
 
-Returns the chirp unliked as a [chirp object](#chirp-object) with the `liked` 
+Returns the chirp unliked as a [chirp object](#chirp-object) with the `liked`
 key set to `false` if successful, and returns an error otherwise.
+
+---
 
 ## Objects
 
