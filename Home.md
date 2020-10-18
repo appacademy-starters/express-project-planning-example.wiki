@@ -18,19 +18,23 @@ List of user stories for each feature and their respective acceptance criteria
 
 Schema of the PostgresQL database
 
-## [Frontend Routes]
-
-Routes that return each HTML page that the user will interact with
-
 ## [API Documentation]
 
-API routes that return JSON and that will be used by the frontend for
+API routes that return JSON and that will be used by the frontend routes for
 accessing the database from the backend
+
+## [Frontend Routes]
+
+Routes that return an HTML page that the user can interact with
 
 [Twitter]: https://twitter.com/
 
 [Feature List]: ./feature-list
+
 [User Stories and Acceptance Criteria]: ./user-stories
+
 [Database Schema]: ./database-schema
+
 [Frontend Routes]: ./frontend-routes
+
 [API Documentation]: ./api-documentation

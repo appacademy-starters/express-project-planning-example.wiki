@@ -6,7 +6,7 @@ Schema for PostgresQL using Sequelize ORM
 |:------------------|:---------:|:--------------------------|
 | `id`              | integer   | not null, primary key     |
 | `username`        | string    | not null, indexed, unique |
-| `email`           | string    | not null, indexed, unique |         
+| `email`           | string    | not null, indexed, unique |
 | `passwordDigest`  | string    | not null                  |
 | `createdAt`       | datetime  | not null                  |
 | `updatedAt`       | datetime  | not null                  |
@@ -42,7 +42,7 @@ Schema for PostgresQL using Sequelize ORM
 + unique index on `[chirpId, userId]`
 
 > unique index on `[chirpId, userId]` will only not allow a chirp to be liked by
-the same user more than once.   
+the same user more than once.
 
 > We don't need a separate index for `chirpId` or `userId` because the index
 on `[chirpId, userId]` adds it for us.
