@@ -21,6 +21,8 @@ Endpoints for the `Users` resource:
 - [Log Out](#log-out) - `DELETE /api/session`
 - [Retrieve Single User](#retrieve-single-user) - `GET /api/users/:id`
 
+---
+
 ### Log In
 
 Logs in an existing user
@@ -38,6 +40,8 @@ Logs in an existing user
 
 Returns a [current user object](#current-user-object) if successful and sets an
 HTTP-only auth cookie, and returns an error otherwise.
+
+---
 
 ### Sign Up
 
@@ -59,6 +63,8 @@ Creates a new user
 Returns a [current user object](#current-user-object) if successful and sets an
 HTTP-only auth cookie, and returns an error otherwise.
 
+---
+
 ### Log Out
 
 Logs out the current user, **requires authentication with a cookie**
@@ -69,6 +75,8 @@ Logs out the current user, **requires authentication with a cookie**
 
 Returns a [success message](#success-message) and remove the HTTP-only auth
 cookie if successful, and returns an error otherwise.
+
+---
 
 ### Retrieve Single User
 
@@ -97,6 +105,8 @@ Endpoints for the `Chirps` resource:
 - [Edit a Chirp](#edit-a-chirp) - `PUT /api/chirps/:id`
 - [Delete a Chirp](#delete-a-chirp) - `DELETE /api/chirps/:id`
 
+---
+
 ### Retrieve All Chirps
 
 Retrieves all the chirps
@@ -117,6 +127,8 @@ Filters
 Returns an array of [chirp object](#chirp-object)s if successful, and returns
 an error otherwise
 
+---
+
 ### Retrieve a Single Chirp
 
 Retrieves a single chirp with the specified id
@@ -133,6 +145,8 @@ Retrieves a single chirp with the specified id
 
 Returns a [chirp object](#chirp-object) if successful, and returns an error
 otherwise.
+
+---
 
 ### Create a Chirp
 
@@ -151,6 +165,8 @@ cookie**
 
 Returns the created [chirp object](#chirp-object) if successful, and returns an
 error otherwise.
+
+---
 
 ### Edit a Chirp
 
@@ -175,6 +191,8 @@ cookie**
 
 Returns the edited [chirp object](#chirp-object) if successful, and returns an
 error otherwise.
+
+---
 
 ### Delete a Chirp
 
@@ -203,6 +221,8 @@ Endpoints for the `Likes` resource:
 - [Like a Chirp](#like-a-chirp) - `POST /api/chirps/:id/likes`
 - [Unlike a Chirp](#unlike-a-chirp) - `DELETE /api/chirps/:id/likes`
 
+---
+
 ### Like a Chirp
 
 Creates a like between the current user and the specified chirp that the user
@@ -220,6 +240,8 @@ has not liked yet and did not create, **requires authentication with a cookie**
 
 Returns the chirp liked as a [chirp object](#chirp-object) with the `liked` key
 set to `true` if successful, and returns an error otherwise.
+
+---
 
 ### Unlike a Chirp
 
