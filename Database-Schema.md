@@ -11,8 +11,11 @@ Schema for PostgresQL using Sequelize ORM
 | `createdAt`       | datetime  | not null                  |
 | `updatedAt`       | datetime  | not null                  |
 
-+ unique index on `username`
-+ unique index on `email`
+- unique index on `username`
+- unique index on `email`
+- Sequelize `hasMany` `Chirps` association
+- Sequelize `hasMany` `Likes` association
+- Sequelize `belongsToMany` `Chirps` through `Likes` as `LikedChirps` association
   
 ## `Chirps`
 
@@ -24,8 +27,11 @@ Schema for PostgresQL using Sequelize ORM
 | `createdAt`          | datetime  | not null                       |
 | `updatedAt`          | datetime  | not null                       |
 
-+ `authorId` references `Users` table
-+ index on `authorId`
+- `authorId` references `Users` table
+- index on `authorId`
+- Sequelize `belongsTo` `Users` association
+- Sequelize `hasMany` `Likes` association
+- Sequelize `belongsToMany` `Users` through `Likes` as `LikedUsers` association
   
 ## `Likes`
 
@@ -37,9 +43,11 @@ Schema for PostgresQL using Sequelize ORM
 | `createdAt`       | datetime  | not null                       |
 | `updatedAt`       | datetime  | not null                       |
 
-+ `userId` references `Users` table
-+ `chirpId` references `Chirps` table
-+ unique index on `[chirpId, userId]`
+- `userId` references `Users` table
+- `chirpId` references `Chirps` table
+- unique index on `[chirpId, userId]`
+- Sequelize `belongsTo` `Users` association
+- Sequelize `belongsTo` `Chirps` association
 
 > unique index on `[chirpId, userId]` will only not allow a chirp to be liked by
 the same user more than once.
