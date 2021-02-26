@@ -1,56 +1,54 @@
-Schema for PostgresQL using Sequelize ORM
+# **Database Schema**
 
-## `Users`
+## `users`
 
-| column name       | data type | details                   |
-|:------------------|:---------:|:--------------------------|
-| `id`              | integer   | not null, primary key     |
-| `username`        | string    | not null, indexed, unique |
-| `email`           | string    | not null, indexed, unique |
-| `hashedPassword`  | string    | not null                  |
-| `createdAt`       | datetime  | not null                  |
-| `updatedAt`       | datetime  | not null                  |
+| column name | data type | details                   |
+|-------------|-----------|---------------------------|
+| id          | integer   | not null, primary key     |
+| username    | string    | not null,                 |
+| email       | string    | not null, indexed, unique |
+| created_at  | datetime  | not null                  |
+| updated-at  | datetime  | not null                  |
 
-- unique index on `username`
-- unique index on `email`
-- Sequelize `hasMany` `Chirps` association
-- Sequelize `hasMany` `Likes` association
-- Sequelize `belongsToMany` `Chirps` through `Likes` as `LikedChirps` association
-  
-## `Chirps`
+* index on `email, unique: true`
 
-| column name          | data type | details                        |
-|:---------------------|:---------:|:-------------------------------|
-| `id`                 | integer   | not null, primary key          |
-| `body`               | string    | not null                       |
-| `authorId`           | integer   | not null, indexed, foreign key |
-| `createdAt`          | datetime  | not null                       |
-| `updatedAt`          | datetime  | not null                       |
+## `fauxtweets`
 
-- `authorId` references `Users` table
-- index on `authorId`
-- Sequelize `belongsTo` `Users` association
-- Sequelize `hasMany` `Likes` association
-- Sequelize `belongsToMany` `Users` through `Likes` as `LikedUsers` association
-  
-## `Likes`
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | integer   | not null, primary key |
+| content     | string    | not null              |
+| userId      | integer   | not null, foreign key |
+| created_at  | datetime  | not null              |
+| updated-at  | datetime  | not null              |
 
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `userId`          | integer   | not null, indexed, foreign key |
-| `chirpId`         | integer   | not null, indexed, foreign key |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
+* `userId` references `users` table
 
-- `userId` references `Users` table
-- `chirpId` references `Chirps` table
-- unique index on `[chirpId, userId]`
-- Sequelize `belongsTo` `Users` association
-- Sequelize `belongsTo` `Chirps` association
+## `fauxcomments`
 
-> unique index on `[chirpId, userId]` will only not allow a chirp to be liked by
-the same user more than once.
+| column name   | data type | details               |
+|---------------|-----------|-----------------------|
+| id            | integer   | not null, primary key |
+| content       | string    | not null              |
+| userId        | integer   | not null, foreign key |
+| fauxCommentId | integer   | not null, foreign key |
+| created_at    | datetime  | not null              |
+| updated-at    | datetime  | not null              |
 
-> We don't need a separate index for `chirpId` or `userId` because the index
-on `[chirpId, userId]` adds it for us.
+* `userId` references `users` table
+* `fauxCommentId` references `fauxcomments` table
+
+## `fauxlikes`
+
+| column name   | data type | details                        |
+|---------------|-----------|--------------------------------|
+| id            | integer   | not null, primary key          |
+| userId        | integer   | not null, indexed, foreign key |
+| fauxTweetId   | integer   | indexed, foreign key           |
+| fauxCommentId | integer   | indexed, foreign key           |
+
+* `userId` references `users` table
+* `fauxTweetId` references `fauxtweets` table
+* `fauxCommentId` references `fauxcomments` table
+* Unique index on `[userId, fauxTweetId]`
+* Unique index on `[userId, fauxCommentId]`

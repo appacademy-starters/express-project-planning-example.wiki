@@ -1,4 +1,4 @@
-Welcome to the express-project-planning-example wiki!
+# Welcome to the express-project-planning-example wiki!
 
 This example will be based off of [Twitter].
 
@@ -29,7 +29,7 @@ Routes that return an HTML page that the user can interact with
 
 [Twitter]: https://twitter.com/
 
-[Feature List]: ./feature-list
+[Feature List]: ./MVP-Feature-List
 
 [User Stories and Acceptance Criteria]: ./user-stories
 
